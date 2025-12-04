@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Recipe</title>
+<link rel="stylesheet" href="dashboard.css"> 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        font-family: sans-serif;
+        background-color: #F7F4E3;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .container {
+        position: relative;
+        max-width: 1000px;
+        border: solid black 1px;
+        top: 50px;
+        background: white;
+        padding: 20px;
+    }
+
+    .ingredient-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .input-row {
+        display: flex;
+        gap: 10px;
+        width: fit-content;
+    }
+
+    #itemContainer, #toolContainer, #keywordContainer{         
+        height: 250px;
+        background: #fff;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        overflow-y: auto;
+        padding: 10px;
+    }
+
+    .item {
+        background: #eaeaea;
+        padding: 8px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .remove-btn {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        padding: 4px 8px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .remove-btn:hover {
+        background-color: #c0392b;
+    }
+
+    #uploadedFiles {
+        margin-top: 5px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        height: 40px;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        padding: 5px;
+        border-radius: 4px;
+        background-color: #f8f9fa;
+    }
+
+    .file-badge {
+        display: inline-flex;
+        align-items: center;
+        background-color: #0d6efd;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.875em;
+    }
+
+    .file-badge .remove-file {
+        background-color: transparent;
+        border: none;
+        color: white;
+        margin-left: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .file-badge .remove-file:hover {
+        color: #ffc107;
+    }
+</style>
+
+<script>
+    let uploadedFiles = [];
+    let ingredientItem = [];
+    let ingredientKeywordItem = [];
+    let toolItem = [];
+
+    function checkEnter(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            addItem();
+        }
+    }
+
+    function addItem() {
+        const input = document.getElementById("itemInput");
+        const container = document.getElementById("itemContainer");
+
+        if (input.value.trim() === "") return;
+
+        const itemBox = document.createElement("div");
+        itemBox.classList.add("item");
+
+        const text = document.createElement("span");
+        text.textContent = input.value;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "X";
+        removeBtn.classList.add("remove-btn");
+        removeBtn.onclick = () => {
+            itemBox.remove();
+            console.log(ingredientItem);
+            ingredientItem.splice(ingredientItem.indexOf(input.value), 1);
+        };
+        if(ingredientItem.includes(input.value) !== true){
+            ingredientItem.push(input.value);
+            itemBox.appendChild(text);
+            itemBox.appendChild(removeBtn);
+            container.appendChild(itemBox);
+        }
+        input.value = "";
+        input.focus();
+    }
+
+    function checkToolEnter(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            addToolItem();
+        }
+    }
+
+    function addToolItem() {
+        const input = document.getElementById("toolInput");
+        const container = document.getElementById("toolContainer");
+
+        if (input.value.trim() === "") return;
+
+        const itemBox = document.createElement("div");
+        itemBox.classList.add("item");
+
+        const text = document.createElement("span");
+        text.textContent = input.value;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "X";
+        removeBtn.classList.add("remove-btn");
+        removeBtn.onclick = () => {
+            itemBox.remove();
+            console.log(toolItem);
+            ingredientItem.splice(toolItem.indexOf(input.value), 1);
+        };
+        if(toolItem.includes(input.value) !== true){
+            toolItem.push(input.value);
+            itemBox.appendChild(text);
+            itemBox.appendChild(removeBtn);
+            container.appendChild(itemBox);
+        }
+        input.value = "";
+        input.focus();
+    }
+
+    function checkKeywordEnter(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            addKeywordItem();
+        }
+    }
+
+    function addKeywordItem() {
+        const input = document.getElementById("keywordInput");
+        const container = document.getElementById("keywordContainer");
+
+        if (input.value.trim() === "") return;
+
+        const itemBox = document.createElement("div");
+        itemBox.classList.add("item");
+
+        const text = document.createElement("span");
+        text.textContent = input.value;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "X";
+        removeBtn.classList.add("remove-btn");
+        removeBtn.onclick = () => {
+            itemBox.remove();
+            console.log(ingredientKeywordItem);
+            ingredientItem.splice(ingredientKeywordItem.indexOf(input.value), 1);
+        };
+        if(ingredientKeywordItem.includes(input.value) !== true){
+            ingredientKeywordItem.push(input.value);
+            itemBox.appendChild(text);
+            itemBox.appendChild(removeBtn);
+            container.appendChild(itemBox);
+        }
+        input.value = "";
+        input.focus();
+    }
+
+    function handleFileSelect(event) {
+        const files = event.target.files;
+        const container = document.getElementById('uploadedFiles');
+
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            uploadedFiles.push(file);
+
+            const badge = document.createElement('span');
+            badge.className = 'file-badge';
+            badge.textContent = file.name;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-file';
+            removeBtn.textContent = "×";
+            removeBtn.onclick = () => {
+                const index = uploadedFiles.indexOf(file);
+                if (index > -1) uploadedFiles.splice(index, 1);
+                badge.remove();
+            };
+
+            badge.appendChild(removeBtn);
+            container.appendChild(badge);
+            console.log(uploadedFiles)
+        }
+
+        event.target.value = '';
+    }    
+</script>
+</head>
+
+<body>
+    <div id="loadingScreen" class="z-3 text-center position-fixed d-flex justify-content-center align-items-center container-fluid vh-100" style="background-color: #2c3e50;">
+  <div class="spinner-border text-light" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  </div>
+      <nav class="navbar navbar-expand-lg navbar-dark sticky-top z-2" style="background-color: #2c3e50;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" aria-current="page" href="home.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="planner.html">Meal Planner</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="search.html">Search for Meals</a>
+        </li>
+        <li class="nav-item search">
+            <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+            <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+        </li>
+
+        
+        
+      </ul>
+      <ul class="navbar-nav mb-2 mb-lg-0" id="userNavBar">
+        <li class="nav-item" id="user">
+          <a id="username"class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Username
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">Change Username</a></li>
+            <li><a class="dropdown-item" href="#">Delete Account</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#"id="logout">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+        
+    </div>
+  </div>
+</nav>
+
+
+    <div class="container">
+        <h1>New Recipe</h1>
+        <br>
+
+        <form onsubmit="return false;">
+            <div class="row g-2">
+                <div class="col-12">
+                    <label class="form-label">Name of Dish</label>
+                    <input id="recipe_name" type="text" class="form-control" placeholder="Name">
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Calories</label>
+                    <input id ="calorie" type="text" class="form-control" placeholder="Calories"> 
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Short Description</label>
+                    <textarea id="foodDescription" class="form-control" placeholder="What can you say about the dish?"></textarea>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Upload Images</label>
+                    <input class="form-control form-control-sm" type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)">
+                    <div id="uploadedFiles"></div>
+                </div>
+
+                 <div class="col-12">
+                    <label class="form-label">Add Ingredients</label>
+                    <div class="ingredient-wrapper">
+                        <div class="input-row">
+                            <input type="text" id="itemInput" placeholder="Type something..." onkeydown="checkEnter(event)">
+                            <button type="button" class="btn btn-primary" onclick="addItem()">Add</button>
+                        </div>
+                        <div id="itemContainer"></div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Add Tools</label>
+                    <div class="ingredient-wrapper">
+                        <div class="input-row">
+                            <input type="text" id="toolInput" placeholder="Type something..." onkeydown="checkToolEnter(event)">
+                            <button type="button" class="btn btn-primary" onclick="addToolItem()">Add</button>
+                        </div>
+                        <div id="toolContainer"></div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Add Ingredient Keywords</label>
+                    <div class="ingredient-wrapper">
+                        <div class="input-row">
+                            <input type="text" id="keywordInput" placeholder="Type something..." onkeydown="checkKeywordEnter(event)">
+                            <button type="button" class="btn btn-primary" onclick="addKeywordItem()">Add</button>
+                        </div>
+                        <div id="keywordContainer"></div>
+                    </div>
+                </div>
+
+
+                
+                <div class="col-12">
+                    <label class="form-label">Instructions</label>
+                    <textarea id="foodInstruction" class="form-control" style="height: 230px;" placeholder="Write step-by-step instructions for the recipe..."></textarea>
+
+                    <p id="error" style="color: red; text-align: center;"></p>
+
+                    <div class="mt-2 text-center">
+                        <button id="addrecipe" type="submit" class="btn btn-success btn-lg">Add Recipe</button>
+                    </div>
+            </div>
+
+            <br>
+
+            <div class="row g-3 align-items-start">
+
+               
+                </div>
+            </div>
+        </form>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="addrecipe.js" type="module"></script>
+</body>
+</html>

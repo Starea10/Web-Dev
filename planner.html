@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meal Planner</title>
+  <link rel="stylesheet" href="dashboard.css"> 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <style>
+
+    body {
+        font-family: sans-serif;
+        background-color: #F7F4E3;
+    }
+    .calendar-box{
+      width: 900px;
+      height: auto;
+      border: solid black 2px;
+      top: 10%;
+      left: 40%;
+      position: absolute;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      
+    }
+
+    .calendar-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    select {
+        font-size: 16px;
+        padding: 5px 8px;
+        margin: 5px;
+        border-radius: 6px;
+    }
+
+    .nav-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    button {
+        padding: 5px 12px;
+        font-size: 14px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        background-color: #f8f8f8;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #ddd;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    th {
+        background: #eee;
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    td {
+        border: 1px solid #ccc;
+        height: 70px;
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    .day-number {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        padding: 2px 5px;
+        background: rgba(255,255,255,0.8);
+        font-size: 11px;
+        border-radius: 4px;
+        z-index: 2;
+    }
+
+    td img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    :root {
+    --circle-size: 200px;  /* Change this to resize the circle */
+    --circle-color: #CDC6B6;; /* Circle background color */
+    --text-color: black; /* Text color */
+    --font-size: 1.5rem; /* Text size */
+  }
+
+  .circle {
+    width: var(--circle-size);
+    height: var(--circle-size);
+    background-color: var(--circle-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    font-size: var(--font-size);
+    font-weight: bold;
+  }
+
+  .circle-box{
+    position: absolute;
+    top: 36%;
+    left: 12%;
+    width: 250px;
+    height: 300px;
+  }
+
+  .pinahirapanAkoNitoBelieveItOrNot{
+    position: absolute;
+    top: 180px;
+    left: 190px;
+  }
+  </style>
+</head>
+
+<body>
+  <div id="loadingScreen" class="z-3 text-center position-fixed d-flex justify-content-center align-items-center container-fluid vh-100" style="background-color: #2c3e50;">
+  <div class="spinner-border text-light" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  </div>
+      <nav class="navbar navbar-expand-lg navbar-dark sticky-top z-2" style="background-color: #2c3e50;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" aria-current="page" href="home.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Meal Planner</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="search.html">Search for Meals</a>
+        </li>
+        <li class="nav-item search">
+            <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+            <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+        </li>
+
+        
+        
+      </ul>
+      <ul class="navbar-nav mb-2 mb-lg-0" id="userNavBar">
+        <li class="nav-item" id="user">
+          <a id="username"class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Username
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">Change Username</a></li>
+            <li><a class="dropdown-item" href="#">Delete Account</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#"id="logout">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+        
+    </div>
+  </div>
+</nav>
+
+<h1 class="pinahirapanAkoNitoBelieveItOrNot">Meal Planner</h1>
+
+<div class="circle-box">
+    <div class="circle" id="calorie" style="margin-left: 1em;">0</div> <!-- Change the value here -->
+    <br>
+    <h4 style="text-align: center;">Total expected caloric intake for the whole month</h4>
+</div>
+
+
+<div class="calendar-box">
+
+    <div class="calendar-header">
+        <h2>Calendar</h2>
+
+        <select id="yearSelect"></select>
+        <select id="monthSelect">
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="2">March</option>
+            <option value="3">April</option>
+            <option value="4">May</option>
+            <option value="5">June</option>
+            <option value="6">July</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">October</option>
+            <option value="10">November</option>
+            <option value="11">December</option>
+        </select>
+    </div>
+
+    <div class="nav-buttons">
+        <button id="prevMonth">← Previous</button>
+        <button id="nextMonth">Next →</button>
+    </div>
+
+    <table id="calendarTable">
+        <tr>
+            <th>Su</th><th>Mo</th><th>Tu</th><th>We</th>
+            <th>Th</th><th>Fr</th><th>Sa</th>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="planner.js" type="module"></script>
+</body>
+</html>
