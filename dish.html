@@ -10,8 +10,9 @@
   <style>
 
     body {
-      font-family:sans-serif;
-      background-color: #F7F4E3;
+      font-family: sans-serif;
+      background-color: #1a252f;
+      color: #ecf0f1;
     }
 
     .col {
@@ -22,11 +23,13 @@
     }
 
     .list-group-item{
-      background-color: #CDC6B6;
+      background-color: #34495e;
+      color: #ecf0f1;
     }
 
     .card {
-      background-color: #CDC6B6;
+      background-color: #34495e;
+      color: #ecf0f1;
     }
 
     p {
@@ -45,20 +48,34 @@
       overflow: hidden; /* Hides content that exceeds the container's boundaries */
       text-overflow: ellipsis; /* Displays an ellipsis (...) to indicate truncated text */
     }
+
+    .circle {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: solid black 3px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      margin-right: 20px;
+    }
     
   </style>
 
 </head>
 
 <body>
+
   <div id="loadingScreen" class="z-3 text-center position-fixed d-flex justify-content-center align-items-center container-fluid vh-100" style="background-color: #2c3e50;">
   <div class="spinner-border text-light" role="status">
     <span class="visually-hidden">Loading...</span>
   </div>
-  </div>
+</div>
+
   <nav class="navbar navbar-expand-lg navbar-dark sticky-top z-2" style="background-color: #2c3e50;">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">Navbar</a>
+    <img src="Logo(BIG).jpg" class="circle">
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -75,12 +92,11 @@
         <li class="nav-item">
           <a class="nav-link" href="search.html">Search for Meals</a>
         </li>
-        <li class="nav-item search">
+        <!-- <li class="nav-item search">
             <form class="d-flex" role="search">
             <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-            <button class="btn btn-outline-light" type="submit">Search</button>
+            <button class="btn btn-outline-light" type="submit">Search</button> -->
         </form>
-        </li>
 
         
         
@@ -159,9 +175,13 @@
 <div id="foodCalorie">
     <h3><b>Calories: 0g</b></h3>
 </div>
+<div id="nutritional_info">
+    <h3><b>Nutritional Info:</b></h3>
+    <p>info</p>
+</div>
 <p id="error" style="color: red; text-align: center;"></p>
 <div id = "form">
-    <button class="btn btn-success" id="addToMealPlanner">Add to Your Meal Planner</button>
+    <button class="btn btn" id="addToMealPlanner" style="background-color: #16a085;">Add to Your Meal Planner</button>
 </div>
 </div>
 <h3 style="margin-left: 20px;">Foods that are similar to this:</h3>

@@ -11,7 +11,7 @@
 
     body {
         font-family: sans-serif;
-        background-color: #F7F4E3;
+        background-color: #1a252f;
     }
     .calendar-box{
       width: 900px;
@@ -24,12 +24,14 @@
       padding: 20px;
       border-radius: 12px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      background-color: #34495e;
       
     }
 
     .calendar-header {
         text-align: center;
         margin-bottom: 20px;
+        
     }
 
     select {
@@ -37,12 +39,14 @@
         padding: 5px 8px;
         margin: 5px;
         border-radius: 6px;
+        
     }
 
     .nav-buttons {
         display: flex;
         justify-content: space-between;
         margin-bottom: 10px;
+        
     }
 
     button {
@@ -62,6 +66,7 @@
         width: 100%;
         border-collapse: collapse;
         table-layout: fixed;
+        
     }
 
     th {
@@ -87,6 +92,7 @@
         font-size: 11px;
         border-radius: 4px;
         z-index: 2;
+        
     }
 
     td img {
@@ -97,8 +103,8 @@
 
     :root {
     --circle-size: 200px;  /* Change this to resize the circle */
-    --circle-color: #CDC6B6;; /* Circle background color */
-    --text-color: black; /* Text color */
+    --circle-color:#34495e;;; /* Circle background color */
+    --text-color: #ecf0f1;; /* Text color */
     --font-size: 1.5rem; /* Text size */
   }
 
@@ -127,19 +133,33 @@
     position: absolute;
     top: 180px;
     left: 190px;
+    
   }
+
+  .circle-nav {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: solid black 3px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-right: 20px;
+        }
   </style>
 </head>
 
 <body>
-  <div id="loadingScreen" class="z-3 text-center position-fixed d-flex justify-content-center align-items-center container-fluid vh-100" style="background-color: #2c3e50;">
+<div id="loadingScreen" class="z-3 text-center position-fixed d-flex justify-content-center align-items-center container-fluid vh-100" style="background-color: #2c3e50;">
   <div class="spinner-border text-light" role="status">
     <span class="visually-hidden">Loading...</span>
   </div>
-  </div>
+</div>
+
       <nav class="navbar navbar-expand-lg navbar-dark sticky-top z-2" style="background-color: #2c3e50;">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">Navbar</a>
+   <a href="home.html"><img src="Logo(BIG).jpg" class="circle-nav"></a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -156,12 +176,11 @@
         <li class="nav-item">
           <a class="nav-link" href="search.html">Search for Meals</a>
         </li>
-        <li class="nav-item search">
-            <form class="d-flex" role="search">
-            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-            <button class="btn btn-outline-light" type="submit">Search</button>
-        </form>
-        </li>
+        <!-- <li class="nav-item search">
+           <form class="d-flex" role="search" id="homeSearchForm" action="search.html" method="get">
+  <input class="form-control me-2" type="search" name="q" placeholder="Search" aria-label="Search"/>
+  <button class="btn btn-outline-light" type="submit">Search</button> -->
+</form>
 
         
         
@@ -187,7 +206,7 @@
 <h1 class="pinahirapanAkoNitoBelieveItOrNot">Meal Planner</h1>
 
 <div class="circle-box">
-    <div class="circle" id="calorie" style="margin-left: 1em;">0</div> <!-- Change the value here -->
+    <div class="circle" id="calorie" style="margin-left: 1em;">0</div>
     <br>
     <h4 style="text-align: center;">Total expected caloric intake for the whole month</h4>
 </div>

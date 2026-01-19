@@ -2,11 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebas
 import { getFirestore } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 import {getAuth, onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
 import { collection, getDocs, doc, getDoc, arrayUnion, updateDoc} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js"; 
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAJ6wNrCm9WlJLWphQYqXr1fjcfOn_JYf0",
   authDomain: "meal-planner-14636.firebaseapp.com",
@@ -18,7 +14,7 @@ const firebaseConfig = {
   measurementId: "G-D30BQK5W9S"
 };
 
-// Initialize Firebase
+
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
@@ -98,10 +94,12 @@ async function displayFood(){
         const ingredients = docSnap.data().ingredients;
         const foodInstruction = docSnap.data().instructions;
         const foodCalorie = docSnap.data().calorie_counter;
+        const food_nutritional_info = docSnap.data().nutritional_info;
 
         document.getElementById('foodToolList').innerHTML = "";
         document.getElementById('ingredients').innerHTML = "";
         document.getElementById('foodInstruction').innerHTML = "<h3>Instructions</h3>";
+        document.getElementById('nutritional_info').innerHTML = "<h3><b>Nutritional Info:</b></h3>";
 
 
         var text = docSnap.data().description;
@@ -135,6 +133,16 @@ async function displayFood(){
 
         document.getElementById('foodCalorie').innerHTML = `<h3><b>Calorie: ${foodCalorie}</b></h3>`;
 
+        text = food_nutritional_info;
+        lines = text.split(/\r?\n/);
+
+        for(var x = 0; x < lines.length; x++){
+            const newParagraph = document.createElement('p');
+            newParagraph.textContent = lines[x];
+            newParagraph.className = "text-center";
+            document.getElementById('nutritional_info').appendChild(newParagraph);
+        }
+
         } else {
             window.location.href = "index.html";
         }
@@ -156,8 +164,16 @@ document.getElementById('addToMealPlanner').addEventListener("click", function(e
     document.getElementById('submitBtn').addEventListener("click", function(e){
         e.preventDefault();
         console.log(user);
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
         const errMessage = document.getElementById('error');
         const date = document.getElementById('dateMeal').value;
+
+        if(date == ""){
+            errMessage.innerHTML = "Fill up the fields.";
+            btn.disabled = false;
+            return;
+        }
         const newDate = new Date(date);
 
         const year = newDate.getFullYear();
@@ -178,6 +194,7 @@ document.getElementById('addToMealPlanner').addEventListener("click", function(e
                 .catch((error)=>{
                     errMessage.innerHTML = "Error writing to the database. ";
                     errMessage.innerHTML += error;
+                    btn.disabled = false;
                 });
         }
     })

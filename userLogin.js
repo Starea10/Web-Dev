@@ -34,9 +34,7 @@ document.getElementById('login').addEventListener("click", function(event){
 
     });
 
-document.getElementById('signup').addEventListener("click", function(event){
-        window.location.href = "register.html";
-    });
+
 
 document.getElementById('googleLogin').addEventListener("click", function(event){
     event.preventDefault();

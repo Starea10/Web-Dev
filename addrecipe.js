@@ -1,13 +1,9 @@
-// Import the functions you need from the SDKs you need
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
 import {getAuth, onAuthStateChanged, signOut} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 import { doc, getDoc, collection, addDoc} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js"; 
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAJ6wNrCm9WlJLWphQYqXr1fjcfOn_JYf0",
   authDomain: "meal-planner-14636.firebaseapp.com",
@@ -19,7 +15,7 @@ const firebaseConfig = {
   measurementId: "G-D30BQK5W9S"
 };
 
-// Initialize Firebase
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 export const db = getFirestore(app);
@@ -78,6 +74,9 @@ document.getElementById('addrecipe').addEventListener("click", async (e)=>{
     const upload_preset = 'Transformed';
     const error = document.getElementById("error");
 
+    const btn = document.getElementById('addrecipe');
+    btn.disabled = true;
+
     const file = uploadedFiles[0];
 
     if (!file) {
@@ -110,16 +109,18 @@ document.getElementById('addrecipe').addEventListener("click", async (e)=>{
             ingredient_keyword: ingredientKeywordItem,
             instructions: document.getElementById('foodInstruction').value,
             image: data.secure_url,
-            calorie_counter: parseFloat(document.getElementById('calorie').value)
+            calorie_counter: parseFloat(document.getElementById('calorie').value),
+            nutritional_info: document.getElementById('nutritional_info').value
 
             
             }
         )
         window.location.href = `dish.html?foodId=${docRef.id}`;
         
-        // You can now use data.secure_url to display or store the image URL
+       
     } catch (err) {
         error.innerHTML = 'Error uploading image:', err;
+        btn.disabled = false;
     }
 })
   

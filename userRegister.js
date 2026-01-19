@@ -1,13 +1,9 @@
-// Import the functions you need from the SDKs you need
+// Import Firebase functions
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
-import {getAuth, createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
-import { doc, setDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js"; 
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyAJ6wNrCm9WlJLWphQYqXr1fjcfOn_JYf0",
   authDomain: "meal-planner-14636.firebaseapp.com",
@@ -23,37 +19,54 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-var errMessage = document.getElementById('error');
 
-document.getElementById('submit').addEventListener("click", function(event){
+const errMessage = document.getElementById('error');
+
+// ---------------- REGISTER USER ----------------
+document.getElementById('submit').addEventListener("click", async function(event){
     event.preventDefault();
-    const usernameInput = document.getElementById('username').value;
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
 
-    createUserWithEmailAndPassword(auth, email, password).then((userCredential) => {
+    const usernameInput = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    // ---------------- VALIDATION ----------------
+    if(!usernameInput || !email || !password){
+        errMessage.innerText = "Please fill in all fields.";
+        return;
+    }
+
+    if(password.length < 6){
+        errMessage.innerText = "Password must be at least 6 characters long.";
+        return;
+    }
+
+    try {
+        // Create user with email/password
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
-        console.log(user);
-        const userRef = doc(db, 'users', user.uid);
-        setDoc(userRef, { 
+
+        // Update Firebase Auth profile with username
+        await updateProfile(user, { displayName: usernameInput });
+
+        // Add user to Firestore "users" collection
+        await setDoc(doc(db, 'users', user.uid), {
             username: usernameInput,
-            role: "user" 
-            }, { merge: true })
-        .then(()=>{
-            window.location.href = "home.html";
-        })
-        .catch((error)=>{
-            errMessage.innerHTML = "Error writing to the database. ";
-            errMessage.innerHTML += error;
-        });
-            })
-        .catch((error) => {
-            console.log(error);
-            errMessage.innerHTML = "Insufficient information.";
-        });
-    });
+            role: "user"
+        }, { merge: true });
 
+        // Redirect to home page after successful signup
+        window.location.href = "home.html";
+
+    } catch (error) {
+        console.error(error);
+        // Display the actual error message from Firebase
+        errMessage.innerText = error.message;
+    }
+});
+
+// ---------------- BACK BUTTON ----------------
 document.getElementById('back').addEventListener("click", function(event){
+    event.preventDefault();
     window.location.href = "login.html";
-    });
-
+});

@@ -46,6 +46,7 @@ onAuthStateChanged(auth, (user)=>{
                 userMealPlanner = userData.meal_planner;
                 document.getElementById('user').insertAdjacentHTML("beforebegin", content);
                 
+generateCalendar();
                 
                 }
 
@@ -93,7 +94,7 @@ for (let y = 2020; y <= 2100; y++) {
     yearSelect.appendChild(option);
 }
 
-// Set default values
+
 let today = new Date();
 yearSelect.value = today.getFullYear();
 monthSelect.value = today.getMonth();
@@ -117,7 +118,7 @@ function generateCalendar() {
     let currentDay = 1;
     let row = document.createElement("tr");
 
-    // First week
+    
     for (let i = 0; i < 7; i++) {
         let cell = document.createElement("td");
         if (i >= firstDay) {
@@ -141,7 +142,11 @@ function generateCalendar() {
                         console.log(totalCalorie);
                     }
                     else{
-                        console.log("No food exists!!!");
+//                         db.collection("cities").doc("DC").delete().then(() => {
+//     console.log("Document successfully deleted!");
+// }).catch((error) => {
+//     console.error("Error removing document: ", error);
+// });
                     }
                 
             })
@@ -157,7 +162,7 @@ function generateCalendar() {
     }
     calendarTable.appendChild(row);
 
-    // Remaining weeks
+    
     while (currentDay <= daysInMonth) {
         row = document.createElement("tr");
         for (let i = 0; i < 7; i++) {
@@ -202,11 +207,11 @@ function generateCalendar() {
     }
 }
 
-// Update month/year selectors
+
 yearSelect.onchange = generateCalendar;
 monthSelect.onchange = generateCalendar;
 
-// Navigation buttons
+
 prevBtn.onclick = () => {
     let month = parseInt(monthSelect.value);
     let year = parseInt(yearSelect.value);
@@ -234,5 +239,3 @@ nextBtn.onclick = () => {
     monthSelect.value = month;
     generateCalendar();
 };
-
-generateCalendar();

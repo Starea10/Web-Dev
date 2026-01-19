@@ -1,130 +1,88 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
-import { collection, getDocs, query, orderBy, startAt, endAt} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js"; 
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { db } from "./app.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyAJ6wNrCm9WlJLWphQYqXr1fjcfOn_JYf0",
-  authDomain: "meal-planner-14636.firebaseapp.com",
-  databaseURL: "https://meal-planner-14636-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "meal-planner-14636",
-  storageBucket: "meal-planner-14636.firebasestorage.app",
-  messagingSenderId: "428080603115",
-  appId: "1:428080603115:web:d27fdc03cfa4df20e783ae",
-  measurementId: "G-D30BQK5W9S"
-};
+// Elements
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("search");
+const resultsContainer = document.getElementById("theresults");
+const list1 = document.getElementById("list-group-1");
+const list2 = document.getElementById("list-group-2");
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app);
+let foods = [];
+let ingredients = new Set();
 
-var foodArr = [];
+document.addEventListener("DOMContentLoaded", loadFoods);
 
-document.addEventListener('DOMContentLoaded', function() {
-    loadFood();
-})
-
-async function loadFood(){
-    const dishes = document.getElementById('theresults');
-    const foods = new Map();
-    const searchedFoods = new Map();
-    var ingredients = [];
-    var x = 0;
-
-    const querySnapshot = await getDocs(collection(db, "foods"));
-        querySnapshot.forEach((doc) => {
-            foods.set(doc.id, doc.data());
-        });
-
-
-        foods.forEach((value, key)=>{
-                    var foodId = key;
-                    var foodImg = value.image;
-                    var foodName = value.recipe_name;
-                    var foodDescription = value.description;
-                    var keywords = value.ingredient_keyword;
-                    console.log(key);
-                    const content = `
-                                        
-                                            <div class="col">
-                                            <a href="dish.html?foodId=${foodId}">
-                                            <div class="card">
-                                                <img src=${foodImg} width="210" height="100" class="card-img-top" alt="${foodName}">
-                                                <div class="card-body">
-                                                <h5 class="card-title">${foodName}</h5>
-                                                <p class="card-text foodDesc">${foodDescription}</p>
-                                            </div>
-                                            </div>
-                                            </a>
-                                        </div>
-                                        
-                                    
-                                    `
-                        dishes.innerHTML += content;
-                    for(x = 0; x < keywords.length; x++){
-                        if(!ingredients.includes(keywords[x])){
-                            ingredients.push(keywords[x]);
-                            if(x < keywords.length / 2){
-                                const list1 = document.getElementById("list-group-1");
-                                const content = `<li class="list-group-item">
-                                                    <input class="form-check-input me-1" type="checkbox" value="" id="first-box">
-                                                    <label class="form-check-label stretched-link" for="first-box">${keywords[x]}</label>
-                                                </li>`;
-                                list1.innerHTML += content;
-                            }else{
-                                const list2 = document.getElementById("list-group-2");
-                                const content = `<li class="list-group-item">
-                                                    <input class="form-check-input me-1" type="checkbox" value="" id="first-box">
-                                                    <label class="form-check-label stretched-link" for="first-box">${keywords[x]}</label>
-                                                </li>`;
-                                list2.innerHTML += content;
-                            }
-                        }
-                    }
-                    
-
-                    
-        });
-    
-
+// Load all foods and generate ingredient checkboxes
+async function loadFoods() {
+    const snapshot = await getDocs(collection(db, "foods"));
+    snapshot.forEach(doc => {
+        const food = doc.data();
+        food.id = doc.id;
+        foods.push(food);
+        food.ingredient_keyword.forEach(ing => ingredients.add(ing));
+    });
+    renderFoods(foods);
+    renderIngredientCheckboxes();
 }
 
-// async function search(){
-//     const s = document.getElementById('search').value;
-//     const foodRef = collection(db, "foods");
-//     const q = query(foodRef, where("recipe_name", "==", s));
-//     const querySnapshot = getDocs(q);
-//     querySnapshot.forEach((doc)=>{
-//         searchedFoods.set(doc.id, doc.data());
-//     }
-//     );
+// Render food cards
+function renderFoods(list) {
+    resultsContainer.innerHTML = "";
+    if (list.length === 0) {
+        resultsContainer.innerHTML = "<p>No results found</p>";
+        return;
+    }
+    list.forEach(f => {
+        resultsContainer.innerHTML += `
+        <div class="col">
+            <a href="dish.html?foodId=${f.id}">
+                <div class="card">
+                    <img src="${f.image}" class="card-img-top" height="100">
+                    <div class="card-body">
+                        <h5 class="card-title">${f.recipe_name}</h5>
+                        <p class="card-text foodDesc">${f.description}</p>
+                    </div>
+                </div>
+            </a>
+        </div>`;
+    });
+}
 
-//     foods.forEach((value, key)=>{
-//                     var foodId = key;
-//                     var foodImg = value.image;
-//                     var foodName = value.recipe_name;
-//                     var foodDescription = value.description;
-//                     var keywords = value.ingredient_keyword;
-//                     console.log(key);
-//                     const content = `
-                                        
-//                                             <div class="col">
-//                                             <a href="dish.html?foodId=${foodId}">
-//                                             <div class="card">
-//                                                 <img src=${foodImg} width="210" height="100" class="card-img-top" alt="${foodName}">
-//                                                 <div class="card-body">
-//                                                 <h5 class="card-title">${foodName}</h5>
-//                                                 <p class="card-text foodDesc">${foodDescription}</p>
-//                                             </div>
-//                                             </div>
-//                                             </a>
-//                                         </div>
-                                        
-                                    
-//                                     `
-//                         dishes.innerHTML += content;
+// Generate ingredient checkboxes
+function renderIngredientCheckboxes() {
+    let index = 0;
+    let ingredient
+    ingredients.forEach(ing => {
+        const checkbox = `
+        <li class="list-group-item">
+            <input class="form-check-input ingredient-box" type="checkbox" value="${ing}">
+            <label>${ing}</label>
+        </li>`;
+        if (index % 2 === 0) list1.innerHTML += checkbox;
+        else list2.innerHTML += checkbox;
+        index++;
+    });
+    document.querySelectorAll(".ingredient-box").forEach(cb => cb.addEventListener("change", filterByIngredients));
+}
 
-// })
+// Search by name
+searchBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const text = searchInput.value.toLowerCase();
+    const filtered = foods.filter(f => f.recipe_name.toLowerCase().includes(text));
+    renderFoods(filtered);
+});
+
+// Filter by ingredients
+function filterByIngredients() {
+    const selected = [...document.querySelectorAll(".ingredient-box:checked")].map(c => c.value.toLowerCase());
+    if (selected.length === 0) {
+        renderFoods(foods);
+        return;
+    }
+    const filtered = foods.filter(f =>
+        selected.every(ing => f.ingredient_keyword.map(x => x.toLowerCase()).includes(ing))
+    );
+    renderFoods(filtered);
+}

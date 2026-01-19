@@ -1,71 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Signup Page</title>
-            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Signup Page</title>
 
-            <style>
-                body {
-                    font-family:sans-serif;
-                    background-color: #F7F4E3;
-                }
-                
-                h1 {
-                    text-align: center;
-                }
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-                .container {
-                    position: relative;
-                    height: 600px;
-                    width: 600px;
-                    border: solid black 1px;
-                    top: 50px;
-                    
-                }
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #1a252f;
+            color: #ecf0f1;
+        }
 
-                .mb-3 {
-                    padding-left: 100px;
-                    padding-right: 100px;
-                }
+        h1 { text-align: center; }
 
-                a {
-                    text-decoration: none;
-                    color: white;
-                }
+        .container {
+            position: relative;
+            height: 630px;
+            width: 600px;
+            border: solid black 1px;
+            margin-top: 50px;
+            background-color: #34495e;
+            color: #ecf0f1;
+        }
 
-            </style>
-    </head>
-    <body>
-        <div class="container">
-            <br>
-            <h1>Meal Planner</h1><br>
-            <h1>Logo</h1><br><br><br>
-            <form> 
+        .mb-3 {
+            padding-left: 100px;
+            padding-right: 100px;
+        }
 
-    <div class="mb-3">
-        <label for="formGroupExampleInput" class="form-label">Username</label>
-        <input type="text" class="form-control" id="username">
+        .circle {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: solid black 3px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <br>
+        <img src="Logo(BIG).jpg" class="circle">
+        <br><br>
+
+        <form id="signupForm">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" id="username">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" id="password">
+            </div>
+
+            <p id="error" style="color: red; text-align: center;"></p>
+
+            <div class="d-flex justify-content-center gap-5 mt-4">
+                <a href="login.html" class="btn btn-lg" style="background-color: #16a085; color: #ecf0f1;">Back</a>
+                <button class="btn btn-lg" id="submit" style="background-color: #16a085; color: #ecf0f1;">Signup</button>
+            </div>
+        </form>
     </div>
 
-    <div class="mb-3">
-        <label for="exampleInputEmail1" class="form-label">Email address</label>
-        <input type="email" class="form-control" id="email" aria-describedby="emailHelp">
-     </div>
+    <script src="userRegister.js" type="module"></script>
 
-     <div class="mb-3">
-        <label for="exampleInputPassword1" class="form-label">Password</label>
-        <input type="password" class="form-control" id="password">
-    </div>
-    <p id="error" style="color: red; text-align: center;"></p>
-    <div class="d-flex justify-content-center gap-5 mt-4">
-        <button type="reset" class="btn btn-primary btn-lg" id="back">Back</button>
-        <button type="submit" class="btn btn-success btn-lg" id="submit">Signup</button>
-    </div>
-</form>
-        </div>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-        <script src="userRegister.js" type="module"></script>
-    </body>
+</body>
 </html>
